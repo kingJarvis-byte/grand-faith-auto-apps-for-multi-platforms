@@ -13,7 +13,6 @@ This project aims to make the game accessible across multiple platforms through 
 | Platform | Status |
 |---|---|
 | 🪟 Windows | ✅ Available |
-| 🐧 Linux | ✅ Available |
 | 🤖 Android | ✅ Available |
 
 More platforms may be added in the future!
@@ -31,10 +30,6 @@ Choose the version that matches your device.
 2. Extract the downloaded files if necessary.
 3. Run `GrandFaithAuto.exe`.
 
-**Linux**
-1. Download the Linux build.
-2. Extract the files.
-3. Follow the included instructions to launch the game. Linux is still a massive work in progress but possible soon!!!
 
 **Android**
 1. Download the APK.
@@ -52,7 +47,6 @@ This project is not affiliated with, endorsed by, or officially connected to The
 ## 🚀 Future Plans
 
 - [x] Windows build
-- [x] Linux build
 - [x] Android build
 - [ ] Additional platform support
 - [ ] Improved compatibility

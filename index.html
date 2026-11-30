@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en" class="bg-global " dir="ltr">
+    <head>
+    <meta name="color-scheme" content="light dark">
+    <script nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" data-cfasync="false">
+    window.consentState = {
+        siteName: "Babylon Bee",
+        siteLogo: "https:\/\/babylonbee.com\/bee\/img\/bee-white-square.png",
+        noticeHash: "3a3801d9ac48e2ad311535e3ed1d321370ee71a47f28e3fa67fd2be59110bb2f",
+        doubleConfirmation: false,
+        memberCookieDefault: false,
+        preview: false,
+        region: null,
+        directReject: false,
+        choice: null,
+        trackingAllowed: true,
+        adminEmbedsAlwaysAllowed: false,
+        embedContextAllowed: true,
+        purposes: {"analytics":true,"advertising":true,"embeds":true},
+        preferences: null,
+        defaults: {"analytics":true,"advertising":true,"embeds":true},
+        addressMatching: false,
+        addressMatchingVersion: "address-matching-2026-09-17",
+        addressMatchingBlocked: false,
+        retentionKey: null,
+        policyVersion: "2026-09-16",
+        programmaticAdsAllowed: true,
+        blockedReason: null,
+        gpcSignalled: false,
+        gpc: false,
+        gpcOverridden: false,
+        signedIn: false    };
+</script>
+    <script nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" data-cfasync="false">
+        (function () {
+            var root = document.documentElement;
+            var storedTheme = null;
+            var storageKeys = ['theme', 'color-theme', 'darkMode', 'darkmode'];
+
+            try {
+                for (var i = 0; i < storageKeys.length; i++) {
+                    var value = window.localStorage && window.localStorage.getItem(storageKeys[i]);
+                    if (value) {
+                        storedTheme = String(value).toLowerCase();
+                        break;
+                    }
+                }
+            } catch (e) {}
+
+            var mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+            var prefersDark = mql ? mql.matches : false;
+            var storedWantsDark = storedTheme === 'dark' || storedTheme === 'true' || storedTheme === '1';
+            var storedWantsLight = storedTheme === 'light' || storedTheme === 'false' || storedTheme === '0';
+            var isDark = storedWantsDark || (!storedWantsLight && prefersDark);
+            var usesSocialSurface = root.classList.contains('social-surface');
+            var darkBackground = usesSocialSurface ? 'var(--color-social-feed-bg-dark, #202024)' : 'var(--color-page-bg-dark, #18181b)';
+            var lightBackground = usesSocialSurface ? 'var(--color-social-feed-bg, #fafafa)' : 'var(--color-page-bg, #ffffff)';
+
+            root.classList.toggle('dark', isDark);
+            root.classList.toggle('light', !isDark);
+            // Settings -> Accessibility (ADA). Set here rather than on <body>
+            // so it lands before first paint and covers every layout, each of
+            // which writes its own <body> tag but shares this include.
+            root.classList.toggle('ada-contrast', false);
+            root.style.backgroundColor = isDark ? darkBackground : lightBackground;
+            root.style.colorScheme = isDark ? 'dark' : 'light';
+        })();
+    </script>
+    <style>
+        :root {
+            --color-page-bg: #ffffff;
+            --color-page-bg-dark: #18181b;
+            --color-social-feed-bg: #fafafa;
+            --color-social-feed-bg-dark: #202024;
+        }
+
+        html,
+        body {
+            background-color: var(--color-page-bg);
+        }
+
+        html.social-surface,
+        html.social-surface body,
+        html.social-surface #app,
+        html.social-surface .bg-global {
+            background-color: var(--color-social-feed-bg) !important;
+        }
+
+        html.dark,
+        html.dark body,
+        html.dark #app,
+        html.dark .bg-global {
+            background-color: var(--color-page-bg-dark) !important;
+            color-scheme: dark;
+        }
+
+        html.dark.social-surface,
+        html.dark.social-surface body,
+        html.dark.social-surface #app,
+        html.dark.social-surface .bg-global {
+            background-color: var(--color-social-feed-bg-dark) !important;
+        }
+
+        html.dark #smallNavbar,
+        html.dark #bigNavbar {
+            background-color: rgba(24, 24, 27, 0.96) !important;
+            border-color: rgba(39, 39, 42, 0.95) !important;
+        }
+
+                    html.dark #bigNavbar .bg-white,
+            html.dark #bigNavbar .dark\:bg-zinc-900,
+            html.dark #bigNavbar [class*="bg-white"] {
+                background-color: rgb(24, 24, 27) !important;
+            }
+
+            html.dark #bigNavbar .border-gray-200,
+            html.dark #bigNavbar [class*="border-gray-200"],
+            html.dark .bee-home-page .border-gray-300,
+            html.dark .bee-home-page hr.border-gray-300,
+            html.dark .bee-home-page .divide-gray-300 > :not([hidden]) ~ :not([hidden]),
+            html.dark #main-content.divide-gray-300 > :not([hidden]) ~ :not([hidden]) {
+                border-color: rgba(228, 228, 231, 0.18) !important;
+                border-left-color: rgba(228, 228, 231, 0.18) !important;
+                border-right-color: rgba(228, 228, 231, 0.18) !important;
+                border-inline-start-color: rgba(228, 228, 231, 0.18) !important;
+                border-inline-end-color: rgba(228, 228, 231, 0.18) !important;
+            }
+        
+        html.dark .lightMode {
+            display: none !important;
+        }
+
+        html.dark .darkMode {
+            display: block !important;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            html:not(.light),
+            html:not(.light) body,
+            html:not(.light) #app,
+            html:not(.light) .bg-global {
+                background-color: var(--color-page-bg-dark) !important;
+                color-scheme: dark;
+            }
+
+            html:not(.light).social-surface,
+            html:not(.light).social-surface body,
+            html:not(.light).social-surface #app,
+            html:not(.light).social-surface .bg-global {
+                background-color: var(--color-social-feed-bg-dark) !important;
+            }
+
+            html:not(.light) #smallNavbar,
+            html:not(.light) #bigNavbar {
+                background-color: rgba(24, 24, 27, 0.96) !important;
+                border-color: rgba(39, 39, 42, 0.95) !important;
+            }
+
+                            html:not(.light) #bigNavbar .bg-white,
+                html:not(.light) #bigNavbar .dark\:bg-zinc-900,
+                html:not(.light) #bigNavbar [class*="bg-white"] {
+                    background-color: rgb(24, 24, 27) !important;
+                }
+
+                html:not(.light) #bigNavbar .border-gray-200,
+                html:not(.light) #bigNavbar [class*="border-gray-200"],
+                html:not(.light) .bee-home-page .border-gray-300,
+                html:not(.light) .bee-home-page hr.border-gray-300,
+                html:not(.light) .bee-home-page .divide-gray-300 > :not([hidden]) ~ :not([hidden]),
+                html:not(.light) #main-content.divide-gray-300 > :not([hidden]) ~ :not([hidden]) {
+                    border-color: rgba(228, 228, 231, 0.18) !important;
+                    border-left-color: rgba(228, 228, 231, 0.18) !important;
+                    border-right-color: rgba(228, 228, 231, 0.18) !important;
+                    border-inline-start-color: rgba(228, 228, 231, 0.18) !important;
+                    border-inline-end-color: rgba(228, 228, 231, 0.18) !important;
+                }
+            
+            html:not(.light) .lightMode {
+                display: none !important;
+            }
+
+            html:not(.light) .darkMode {
+                display: block !important;
+            }
+        }
+    </style>
+    <script nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" data-cfasync="false">
+        (function () {
+            var root = document.documentElement;
+            var storedTheme = null;
+            var storageKeys = ['theme', 'color-theme', 'darkMode', 'darkmode'];
+
+            try {
+                for (var i = 0; i < storageKeys.length; i++) {
+                    var value = window.localStorage && window.localStorage.getItem(storageKeys[i]);
+                    if (value) {
+                        storedTheme = String(value).toLowerCase();
+                        break;
+                    }
+                }
+            } catch (e) {}
+
+            var mql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+            var prefersDark = mql ? mql.matches : false;
+            var storedWantsDark = storedTheme === 'dark' || storedTheme === 'true' || storedTheme === '1';
+            var storedWantsLight = storedTheme === 'light' || storedTheme === 'false' || storedTheme === '0';
+            var apply = function (isDark) {
+                var usesSocialSurface = root.classList.contains('social-surface');
+                var darkBackground = usesSocialSurface ? 'var(--color-social-feed-bg-dark, #202024)' : 'var(--color-page-bg-dark, #18181b)';
+                var lightBackground = usesSocialSurface ? 'var(--color-social-feed-bg, #fafafa)' : 'var(--color-page-bg, #ffffff)';
+
+                root.classList.toggle('dark', isDark);
+                root.classList.toggle('light', !isDark);
+                root.style.backgroundColor = isDark ? darkBackground : lightBackground;
+                root.style.colorScheme = isDark ? 'dark' : 'light';
+            };
+
+            apply(storedWantsDark || (!storedWantsLight && prefersDark));
+
+            if (!mql || storedWantsDark || storedWantsLight) return;
+
+            if (mql.addEventListener) {
+                mql.addEventListener('change', function (e) { apply(e.matches); });
+            } else if (mql.addListener) {
+                mql.addListener(function (e) { apply(e.matches); });
+            }
+        })();
+    </script>
+    
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- CSRF Token -->
+    <meta name="csrf-token" content="JBmvLWnWV2xfG2qCzaQJHckC25AeDkAetKQw3ez7">
+
+    
+
+                
+                        <link rel="preload" as="style" href="https://babylonbee.com/build/assets/common-components-BHYJ1ykH.css" nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" /><link rel="preload" as="style" href="https://babylonbee.com/build/assets/bee-app-C_rsvv9Y.css" nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" /><link rel="modulepreload" as="script" href="https://babylonbee.com/build/assets/app-D_z9lqmd.js" nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" /><link rel="modulepreload" as="script" href="https://babylonbee.com/build/assets/common-components-ZrGK6E_d.js" nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" /><link rel="modulepreload" as="script" href="https://babylonbee.com/build/assets/vendor-axios-BCn5QfZZ.js" nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" /><link rel="modulepreload" as="script" href="https://babylonbee.com/build/assets/_plugin-vue_export-helper-piAQ1phG.js" nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" /><link rel="modulepreload" as="script" href="https://babylonbee.com/build/assets/vendor-vue-HOQHgzLI.js" nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" /><link rel="modulepreload" as="script" href="https://babylonbee.com/build/assets/InstagramOembed-B944JwgS.js" nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" /><link rel="modulepreload" as="script" href="https://babylonbee.com/build/assets/EmbeddedPost--MCc0EDC.js" nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" /><link rel="modulepreload" as="script" href="https://babylonbee.com/build/assets/submissionOutbox-D2t_J5_a.js" nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" /><link rel="stylesheet" href="https://babylonbee.com/build/assets/common-components-BHYJ1ykH.css" nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" /><link rel="stylesheet" href="https://babylonbee.com/build/assets/bee-app-C_rsvv9Y.css" nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" /><script type="module" src="https://babylonbee.com/build/assets/app-D_z9lqmd.js" nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk"></script>            
+            <link rel="shortcut icon" href="https://babylonbee.com/bee/img/favicon/favicon.ico" type="image/x-icon" />
+        <link rel="apple-touch-icon" href="https://babylonbee.com/bee/img/favicon/apple-touch-icon.png" />
+        <link rel="apple-touch-icon" sizes="57x57" href="https://babylonbee.com/bee/img/favicon/apple-touch-icon-57x57.png" />
+        <link rel="apple-touch-icon" sizes="72x72" href="https://babylonbee.com/bee/img/favicon/apple-touch-icon-72x72.png" />
+        <link rel="apple-touch-icon" sizes="76x76" href="https://babylonbee.com/bee/img/favicon/apple-touch-icon-76x76.png" />
+        <link rel="apple-touch-icon" sizes="114x114" href="https://babylonbee.com/bee/img/favicon/apple-touch-icon-114x114.png" />
+        <link rel="apple-touch-icon" sizes="120x120" href="https://babylonbee.com/bee/img/favicon/apple-touch-icon-120x120.png" />
+        <link rel="apple-touch-icon" sizes="144x144" href="https://babylonbee.com/bee/img/favicon/apple-touch-icon-144x144.png" />
+        <link rel="apple-touch-icon" sizes="152x152" href="https://babylonbee.com/bee/img/favicon/apple-touch-icon-152x152.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="https://babylonbee.com/bee-apple-touch-icon.png">
+        <link rel="icon" type="image/png" sizes="16x16" href="https://babylonbee.com/bee-favicon.png" href="/bee-favicon.png">
+        <script nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" src="https://cdn.jsdelivr.net/gh/cferdinandi/smooth-scroll@15/dist/smooth-scroll.polyfills.min.js"></script>
+
+            <title>Grand Faith Auto | Babylon Bee</title>
+        <meta property="og:title" content="Grand Faith Auto" />
+        <meta property="og:type" content="website" />
+        <meta property="og:description" content="Open world. Narrow path. Preach drivers out of their cars, do good deeds, and take on the devil himself. A Babylon Bee game for subscribers." />
+        <meta property="og:url" content="https://babylonbee.com/grand-faith-auto" />
+        <meta property="og:image" content="https://babylonbee.com/img/grand-faith-auto/title.jpg" />
+        <meta property="og:image:secure_url" content="https://babylonbee.com/img/grand-faith-auto/title.jpg" />
+        <meta property="og:image:width" content="1440" />
+        <meta property="og:image:height" content="810" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="TheBabylonBee" />
+        <meta name="twitter:title" content="Grand Faith Auto">
+        <meta name="twitter:description" content="Open world. Narrow path. A Babylon Bee game for subscribers.">
+        <meta name="twitter:image" content="https://babylonbee.com/img/grand-faith-auto/title.jpg">
+        <meta name="description" content="Open world. Narrow path. Preach drivers out of their cars, do good deeds, and take on the devil himself. A Babylon Bee game for subscribers.">
+        <link rel="canonical" href="https://babylonbee.com/grand-faith-auto">
+    
+            <meta name="p:domain_verify" content="74b89ff439eb687e5a3300aa30d15a83"/>
+        <meta property="fb:pages" content="1752689034960996">
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:site_name" content="The Babylon Bee" />
+                    <meta name="apple-itunes-app" content="app-id=1475189792">
+            
+                <script nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" src="https://cdn.usefathom.com/script.js" data-site="FTSEVVHK" defer></script>
+                
+        
+        
+                
+            
+                <script nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk" async src="https://www.googletagmanager.com/gtag/js?id=G-5LLQ827EQF"></script>
+        <script nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk">
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('consent', 'default', {
+              analytics_storage: "granted",
+              ad_storage: "granted",
+              ad_user_data: "granted",
+              ad_personalization: "granted"          });
+          gtag('js', new Date());
+
+                    gtag('config', 'G-5LLQ827EQF', {
+              allow_google_signals: true,
+              allow_ad_personalization_signals: true,
+              page_location: window.location.origin + window.location.pathname
+          });
+                              gtag('config', 'AW-662934776');
+                  </script>
+                <!-- Twitter conversion tracking base code -->
+        <script nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk">
+            !function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments);
+            },s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',
+            a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+            twq('config','oe1dd');
+        </script>
+        <!-- End Twitter conversion tracking base code -->
+            
+    </head>
+
+    <meta name="reaActive" content="[{&quot;id&quot;:1,&quot;name&quot;:&quot;Like&quot;,&quot;value&quot;:&quot;like&quot;,&quot;color&quot;:&quot;blue-500&quot;,&quot;icon&quot;:&quot;thumbs-up&quot;,&quot;descriptor&quot;:&quot;Liked&quot;,&quot;category&quot;:&quot;Hands&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;},{&quot;id&quot;:2,&quot;name&quot;:&quot;Love&quot;,&quot;value&quot;:&quot;love&quot;,&quot;color&quot;:&quot;rose-500&quot;,&quot;icon&quot;:&quot;heart&quot;,&quot;descriptor&quot;:&quot;Loved&quot;,&quot;category&quot;:&quot;Objects&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;},{&quot;id&quot;:3,&quot;name&quot;:&quot;LOL&quot;,&quot;value&quot;:&quot;laugh&quot;,&quot;color&quot;:&quot;orange-400&quot;,&quot;icon&quot;:&quot;grin-squint-tears&quot;,&quot;descriptor&quot;:&quot;LOL&#039;ed&quot;,&quot;category&quot;:&quot;Faces&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;},{&quot;id&quot;:4,&quot;name&quot;:&quot;Care&quot;,&quot;value&quot;:&quot;care&quot;,&quot;color&quot;:&quot;pink-500&quot;,&quot;icon&quot;:&quot;hand-holding-heart&quot;,&quot;descriptor&quot;:&quot;Cared&quot;,&quot;category&quot;:&quot;Hands&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;},{&quot;id&quot;:5,&quot;name&quot;:&quot;Pray&quot;,&quot;value&quot;:&quot;pray&quot;,&quot;color&quot;:&quot;indigo-500&quot;,&quot;icon&quot;:&quot;person-praying&quot;,&quot;descriptor&quot;:&quot;Prayed&quot;,&quot;category&quot;:&quot;Hands&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;},{&quot;id&quot;:6,&quot;name&quot;:&quot;Wow&quot;,&quot;value&quot;:&quot;wow&quot;,&quot;color&quot;:&quot;orange-500&quot;,&quot;icon&quot;:&quot;face-astonished&quot;,&quot;descriptor&quot;:&quot;Wowed&quot;,&quot;category&quot;:&quot;Faces&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;},{&quot;id&quot;:7,&quot;name&quot;:&quot;Angry&quot;,&quot;value&quot;:&quot;angry&quot;,&quot;color&quot;:&quot;red-500&quot;,&quot;icon&quot;:&quot;angry&quot;,&quot;descriptor&quot;:&quot;Fumed&quot;,&quot;category&quot;:&quot;Faces&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;},{&quot;id&quot;:8,&quot;name&quot;:&quot;Heresy&quot;,&quot;value&quot;:&quot;heresy&quot;,&quot;color&quot;:&quot;violet-500&quot;,&quot;icon&quot;:&quot;pastafarianism&quot;,&quot;descriptor&quot;:&quot;Denounced&quot;,&quot;category&quot;:&quot;Objects&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;},{&quot;id&quot;:9,&quot;name&quot;:&quot;Grimace&quot;,&quot;value&quot;:&quot;grimace&quot;,&quot;color&quot;:&quot;fuchsia-500&quot;,&quot;icon&quot;:&quot;grimace&quot;,&quot;descriptor&quot;:&quot;Grimaced&quot;,&quot;category&quot;:&quot;Faces&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;},{&quot;id&quot;:10,&quot;name&quot;:&quot;Sad&quot;,&quot;value&quot;:&quot;sad&quot;,&quot;color&quot;:&quot;sky-500&quot;,&quot;icon&quot;:&quot;sad-tear&quot;,&quot;descriptor&quot;:&quot;Wept&quot;,&quot;category&quot;:&quot;Faces&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;},{&quot;id&quot;:11,&quot;name&quot;:&quot;Eye Roll&quot;,&quot;value&quot;:&quot;eye-roll&quot;,&quot;color&quot;:&quot;cyan-500&quot;,&quot;icon&quot;:&quot;meh-rolling-eyes&quot;,&quot;descriptor&quot;:&quot;Rolled Eyes&quot;,&quot;category&quot;:&quot;Faces&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;},{&quot;id&quot;:12,&quot;name&quot;:&quot;Hmm&quot;,&quot;value&quot;:&quot;question&quot;,&quot;color&quot;:&quot;yellow-400&quot;,&quot;icon&quot;:&quot;face-thinking&quot;,&quot;descriptor&quot;:&quot;Hmmed&quot;,&quot;category&quot;:&quot;Faces&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;},{&quot;id&quot;:16,&quot;name&quot;:&quot;Celebrate&quot;,&quot;value&quot;:&quot;celebrate&quot;,&quot;color&quot;:&quot;tahiti-500&quot;,&quot;icon&quot;:&quot;party-horn&quot;,&quot;descriptor&quot;:&quot;Celebrated&quot;,&quot;category&quot;:&quot;Objects&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;},{&quot;id&quot;:27,&quot;name&quot;:&quot;Cross&quot;,&quot;value&quot;:&quot;cross&quot;,&quot;color&quot;:&quot;red-500&quot;,&quot;icon&quot;:&quot;cross&quot;,&quot;descriptor&quot;:&quot;Crossed&quot;,&quot;category&quot;:&quot;Objects&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;},{&quot;id&quot;:31,&quot;name&quot;:&quot;U.S. Flag&quot;,&quot;value&quot;:&quot;flag-usa&quot;,&quot;color&quot;:&quot;blue-600&quot;,&quot;icon&quot;:&quot;flag-usa&quot;,&quot;descriptor&quot;:&quot;Saluted&quot;,&quot;category&quot;:&quot;Objects&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-10-10T16:44:09.000000Z&quot;},{&quot;id&quot;:45,&quot;name&quot;:&quot;The Golden Updoot&quot;,&quot;value&quot;:&quot;updoot&quot;,&quot;color&quot;:&quot;amber-500&quot;,&quot;icon&quot;:&quot;up-from-line&quot;,&quot;descriptor&quot;:&quot;Updooted&quot;,&quot;category&quot;:&quot;Objects&quot;,&quot;secondary_category&quot;:null,&quot;is_default&quot;:1,&quot;created_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;,&quot;updated_at&quot;:&quot;2024-09-18T13:26:09.000000Z&quot;}]">
+    <meta name="reaTypes" content="[]">
+    <meta name="cthresh" content="60">
+    <meta name="tier" content="0">
+
+    <meta name="can_interact_with_article_comments" content="false">
+    <meta name="can_interact_with_headline_forum" content="false">
+
+     
+        <meta name="reaChosen" content="[]">
+        <meta name="ums" content="[]">
+        <meta name="ubs" content="[]">
+        <meta name="ubbs" content="[]">
+        <meta name="iaps" content="oiu39oa1ls1">
+        <meta name="mava" content="">
+        <meta name="mjava" content="">
+        
+    <meta name="editor_badge_class" content="text-blue-500 fas fa-badge-check pb-1">
+    <meta name="red_check_badge_class" content="text-red-500 fas fa-badge-check pb-1">
+    <meta name="verified_badge_class" content="text-yellow-400 fas fa-badge-check pb-1">
+    <meta name="freeBadgeClass" content="text-gray-400 fa-xs fas fa-user-lock pb-0.5">
+    <meta name="isBeeSocial" content="">
+    <meta name="isBee" content="1">
+    <meta name="appView" content="">
+    <meta name="autoLoadFeed" content="0">
+    <meta name="bearer" content="">
+    
+    
+        <meta name="darkmode" content="">
+        <body class="flex flex-col  bg-global  ">
+        <a href="#main-content" class="skip-to-content">Skip to main content</a>
+                        <div id="categoryType" class="hidden">
+                    </div>
+        <script nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk">window.oiuawe3lknsldkj2='lkjsa0923jkljsd9';</script>
+        <div id="app" class="relative overflow-x-clip grow bg-global">
+            <div class=" bg-global">
+                <premium-popup  app_name="Babylon Bee" site_logo="https://babylonbee.com/bee/img/bee-white-square.png" ></premium-popup>
+    
+                                    <newsletter-popup :newsletter_seen="true" site_logo="https://babylonbee.com/bee/img/bee-white-square.png" :is_modal="true"></newsletter-popup>
+                                                                                                <nav id="smallNavbar" class="bg-white/80 dark:bg-zinc-900/80 backdrop-blur-md fixed w-full z-120 transition-all ease-in-out duration-150 items-center h-16 border-b border-gray-100/80 dark:border-zinc-800/80 " role="navigation" aria-label="Main navigation">
+    <div class="relative w-full h-16">
+        <div class="relative max-w-7xl mx-auto px-4 md:px-6 lg:px-8 flex items-center h-16 justify-between">
+            <div class="flex items-center">
+                <div class="flex items-center space-x-2 z-50 h-24">
+                    <a href="/" class="z-100 lightMode" aria-label="Babylon Bee - Go to homepage">
+                        <img src="https://babylonbee.com/bee/img/logo.png" alt="Babylon Bee" class="cursor-pointer my-auto mx-auto transition-all ease-in-out duration-150  w-36 ">
+                    </a>
+                    <a href="/" class="z-100 darkMode" aria-label="Babylon Bee - Go to homepage">
+                        <img src="https://babylonbee.com/bee/img/logo-darkmode.png" alt="Babylon Bee" class="cursor-pointer my-auto mx-auto transition-all ease-in-out duration-150  w-36 ">
+                    </a>
+                </div>
+                <div class="transition-all ease-in-out duration-150 hidden md:flex">
+                    <div class="w-full flex transition-all ease-in-out duration-150 z-30 space-x-6 h-16 -my-px ml-6">
+                                                    <a href="/news" class="font-extrabold  nav-link-inactive ">
+                                <span>
+                                    News
+                                </span>
+                            </a>
+                            <a href="/videos" class="font-extrabold  nav-link-inactive ">
+                                <span>
+                                    Videos
+                                </span>
+                            </a>
+                            
+                            <!-- <a href="/videos" class="font-extrabold  nav-link-inactive ">
+                                <span>
+                                    Video
+                                </span>
+                            </a> -->
+                            <!-- <a href="/podcasts" class="font-extrabold  nav-link-inactive ">
+                                <span>
+                                    Podcasts
+                                </span>
+                            </a> -->
+                            <a href="https://shop.babylonbee.com" class="font-extrabold nav-link-inactive">
+                                <span>
+                                    Shop
+                                </span>
+                            </a>
+                            
+                                                            
+                                <button type="button" @click="openNewsletterSignup()" class="font-extrabold nav-link-inactive cursor-pointer">
+                                    <span>
+                                        Newsletter
+                                    </span>
+                                </button>
+                                                                                    <feature-navbar  shoproute="https://shop.babylonbee.com" site="BEE"></feature-navbar>
+                                                            <a href="/app-search" class="font-extrabold  nav-link-inactive " aria-label="Search articles">
+                                    <span>
+                                        Search
+                                    </span>
+                                    <i class="far ml-1 fa-search" aria-hidden="true"></i> 
+                                </a>
+                                                                        </div>
+                </div>
+            </div>
+            <div class="flex items-center justify-between space-x-2 md:space-x-3 transition-all ease-in-out duration-150" @click="showingSearch=false;">
+                                                            <div class="md:hidden">
+                            <a data-google-interstitial="false"  class="btn btn-primary mt-1 block text-center w-full" href="/join">Join</a>
+                        </div>
+                                                            <div class="hidden md:flex items-center">
+                                                    <div class="hidden ml-2 md:flex md:items-center" >
+                                <a data-google-interstitial="false" href="https://babylonbee.com/join" class="inline-flex items-center btn-primary" aria-label="Join Babylon Bee">
+                                    Join
+                                </a>
+                            </div>
+                                                <div class="hidden ml-2 md:flex md:items-center w-16" >
+                            <a data-google-interstitial="false" href="https://babylonbee.com/login" class="inline-flex items-center btn-primary" aria-label="Log in to your account">
+                                Login
+                            </a>
+                        </div>
+                    </div>
+                    <div class="my-auto md:hidden">
+                        <mobile-menu-button
+                            shop_route="https://shop.babylonbee.com"
+                            site="BEE"
+                            :auth_check="false">
+                        </mobile-menu-button>
+                    </div>
+                            </div>
+        </div>
+        <div class="bg-white absolute w-full items-center flex transition-all ease-in-out duration-150 hidden">
+            <div class="w-full flex transition-all ease-in-out duration-150 z-30 space-x-6 h-16 -my-px ml-6">
+                                    <a href="/news" class="font-extrabold  nav-link-inactive ">
+                        <span>
+                            News
+                        </span>
+                    </a>
+                                            <a href="/buzzing" class="font-extrabold  nav-link-inactive ">
+                            <span>
+                                Trending
+                            </span>
+                        </a>
+                                        <!-- <a href="/videos" class="font-extrabold  nav-link-inactive ">
+                        <span>
+                            Video
+                        </span>
+                    </a>
+                    <a href="/podcasts" class="font-extrabold  nav-link-inactive ">
+                        <span>
+                            Podcasts
+                        </span>
+                    </a> -->
+                                            
+                        <button type="button" @click="openNewsletterSignup()" class="font-extrabold nav-link-inactive cursor-pointer">
+                            <span>
+                                Newsletter
+                            </span>
+                        </button>
+                                        <a href="https://shop.babylonbee.com" class="font-extrabold nav-link-inactive">
+                        <span>
+                            Shop
+                        </span>
+                    </a>
+                    
+                    
+                                        <feature-navbar  shoproute="https://shop.babylonbee.com" site="BEE"></feature-navbar>
+                                            <a href="/app-search" class="font-extrabold  nav-link-inactive ">
+                            <span>
+                                Search
+                            </span>
+                            <i class="far ml-1 fa-search"></i> 
+                        </a>
+                                                </div>
+        </div>
+    </div>
+</nav>
+
+                                                    <div class=" z-10">
+                    <main id="main-content" tabindex="-1">
+                                                    <alerts></alerts>
+                            <div class="flex grid grid-cols-12">
+                                    
+        <div class="col-span-12  pt-16  bg-black">
+        <iframe
+            src="https://media.babylonbee.com/grand-faith-auto/dist/index.html"
+            title="Grand Faith Auto"
+            class="block w-full border-0"
+            style="height: calc(100vh - 4rem); height: calc(100dvh - 4rem);"
+            allow="fullscreen; autoplay; gamepad"
+            allowfullscreen
+        ></iframe>
+    </div>
+                            </div>
+                                            </main>
+                </div>
+            </div>
+
+            
+            
+                    </div>
+                                    <form id="logout-form" action="https://babylonbee.com/logout" method="POST" style="display: none;">
+            <input type="hidden" name="_token" value="JBmvLWnWV2xfG2qCzaQJHckC25AeDkAetKQw3ez7" autocomplete="off">        </form>
+
+                
+        <script nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk">
+    (function () {
+        var nav = document.getElementById('smallNavbar');
+        if (!nav) return;
+        var toggle = function () {
+            if (window.scrollY > 8) nav.classList.add('navbar-scrolled');
+            else nav.classList.remove('navbar-scrolled');
+        };
+        window.addEventListener('scroll', toggle, { passive: true });
+        toggle();
+    })();
+</script>
+            
+        <script nonce="OyoD5Ai4hKseNcwjO8f8qKnR7UuImyTK42nr5wCk">
+        (function () {
+            // Vue mounts #app after this runs and rebuilds the iframe inside it, so don't hold on to the element: check what has focus each time.
+            var counted = false, poll;
+            function countPlay() {
+                var active = document.activeElement;
+                if (counted || !active || active.tagName !== 'IFRAME' || active.title !== 'Grand Faith Auto') return;
+                counted = true;
+                window.removeEventListener('blur', onBlur);
+                clearInterval(poll);
+                var url = "\/grand-faith-auto\/play", body = { platform: "web" };
+                if (window.axios) {
+                    window.axios.post(url, body).catch(function () {});
+                } else {
+                    var token = document.querySelector('meta[name="csrf-token"]');
+                    fetch(url, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': token ? token.content : '' }, body: JSON.stringify(body) }).catch(function () {});
+                }
+            }
+            function onBlur() { setTimeout(countPlay, 0); }
+            // The blur only fires if this page had focus first. Clicking straight into the game in a browser window that wasn't focused (coming from another app) skips it, so also check every half second.
+            window.addEventListener('blur', onBlur);
+            poll = setInterval(countPlay, 500);
+        })();
+    </script>
+    </body>
+</html>

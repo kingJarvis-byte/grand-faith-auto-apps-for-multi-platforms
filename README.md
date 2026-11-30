@@ -23,6 +23,8 @@ Visit the [Releases](../../releases) page to download the latest builds.
 
 Choose the version that matches your device.
 
+Index.html is the source code from the babylon bee website btw so not my code
+
 ## 🖥️ Installation
 
 **Windows**

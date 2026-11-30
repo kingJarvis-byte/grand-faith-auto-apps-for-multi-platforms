@@ -34,7 +34,7 @@ Choose the version that matches your device.
 **Linux**
 1. Download the Linux build.
 2. Extract the files.
-3. Follow the included instructions to launch the game.
+3. Follow the included instructions to launch the game. Linux is still a massive work in progress but possible soon!!!
 
 **Android**
 1. Download the APK.
